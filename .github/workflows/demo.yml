@@ -1,0 +1,16 @@
+name: demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: greet
+        run: |
+          echo hello from github actions
+          node --version
+          uname -a
